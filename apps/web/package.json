@@ -11,8 +11,10 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "drizzle-kit migrate",
-    "db:push": "drizzle-kit push"
+    "db:migrate": "node --env-file=.env.local src/db/migrate.ts",
+    "db:push": "drizzle-kit push",
+    "db:check": "node --env-file=.env.local src/db/check-connection.ts",
+    "db:seed": "node --env-file=.env.local src/db/seed.ts"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.0.0",
