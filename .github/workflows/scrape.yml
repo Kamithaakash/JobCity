@@ -1,0 +1,34 @@
+name: Scheduled Vacancy Collector
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: jobcity-scraper
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    if: vars.SCRAPER_ENABLED == 'true'
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: scraper
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - name: Run permitted collectors (submits PENDING only)
+        env:
+          JOBCITY_INGEST_URL: ${{ secrets.JOBCITY_INGEST_URL }}
+          INGESTION_HMAC_SECRET: ${{ secrets.INGESTION_HMAC_SECRET }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python -c "print('Scraper runner ready — configure approved sources before enabling SCRAPER_ENABLED')"
