@@ -5,7 +5,7 @@ export function generateMetadata() {
   return buildMetadata({
     title: 'Privacy Policy',
     description:
-      'Read how JobCity.com.lk handles cookies, analytics, advertising consent, and data protection under Sri Lankan PDPA and GDPR.',
+      'Read how JobCity handles cookies, analytics, advertising consent, and data protection under Sri Lankan PDPA and GDPR.',
     path: '/privacy-policy',
   });
 }
@@ -20,7 +20,7 @@ export default function PrivacyPolicyPage() {
         <section>
           <h2 className="text-base font-semibold text-slate-900">1. Data Minimization</h2>
           <p className="mt-1">
-            JobCity.com.lk lets visitors browse and search job vacancies without creating an account
+            JobCity lets visitors browse and search job vacancies without creating an account
             or uploading a CV. We collect only the minimum technical data needed to operate the
             platform securely.
           </p>

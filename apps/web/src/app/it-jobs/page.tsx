@@ -7,7 +7,7 @@ export function generateMetadata() {
   return buildMetadata({
     title: 'IT & Software Job Vacancies in Sri Lanka',
     description:
-      'Discover software engineering, QA, DevOps, cloud, and data science jobs in Colombo and across Sri Lanka on JobCity.com.lk.',
+      'Discover software engineering, QA, DevOps, cloud, and data science jobs in Colombo and across Sri Lanka on JobCity.',
     path: '/it-jobs',
   });
 }

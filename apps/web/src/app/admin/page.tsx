@@ -59,7 +59,7 @@ export default async function AdminPage() {
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">JobCity.com.lk Admin Dashboard</h1>
+          <h1 className="text-2xl font-bold text-slate-900">JobCity Admin Dashboard</h1>
           <p className="text-xs text-slate-500">
             Signed in as {principal.email} ({principal.role})
           </p>

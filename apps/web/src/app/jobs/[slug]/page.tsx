@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: JobDetailProps): Promise<Meta
   if (!job) {
     return buildMetadata({
       title: 'Vacancy Not Found',
-      description: 'The requested job vacancy could not be found on JobCity.com.lk.',
+      description: 'The requested job vacancy could not be found on JobCity.',
       path: `/jobs/${slug}`,
       noindex: true,
     });
@@ -44,7 +44,7 @@ export async function generateMetadata({ params }: JobDetailProps): Promise<Meta
   const locPhrase = job.location ?? job.district ?? 'Sri Lanka';
   return buildMetadata({
     title: `${job.title} Job Vacancy in ${locPhrase}`,
-    description: `${job.title}${job.companyName ? ` at ${job.companyName}` : ''} in ${locPhrase}. View requirements, deadline, and official application link on JobCity.com.lk.`,
+    description: `${job.title}${job.companyName ? ` at ${job.companyName}` : ''} in ${locPhrase}. View requirements, deadline, and official application link on JobCity.`,
     path: `/jobs/${job.slug}`,
     noindex: job.status === 'EXPIRED',
   });

@@ -37,7 +37,7 @@ export async function generateMetadata({ searchParams }: JobsPageProps): Promise
   return buildMetadata({
     title: query.q ? `Jobs matching "${query.q}"` : 'Browse All Job Vacancies in Sri Lanka',
     description:
-      'Search and filter verified Sri Lankan job vacancies by district, category, and employment type on JobCity.com.lk.',
+      'Search and filter verified Sri Lankan job vacancies by district, category, and employment type on JobCity.',
     path: '/jobs',
     noindex: decision.action === 'noindex',
   });

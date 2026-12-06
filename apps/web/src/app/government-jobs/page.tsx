@@ -7,7 +7,7 @@ export function generateMetadata() {
   return buildMetadata({
     title: 'Government Job Vacancies in Sri Lanka',
     description:
-      'Browse the latest Sri Lankan government and public-sector job vacancies with official source links and deadlines on JobCity.com.lk.',
+      'Browse the latest Sri Lankan government and public-sector job vacancies with official source links and deadlines on JobCity.',
     path: '/government-jobs',
   });
 }

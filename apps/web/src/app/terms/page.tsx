@@ -3,7 +3,7 @@ import { buildMetadata } from '@/lib/seo/metadata';
 export function generateMetadata() {
   return buildMetadata({
     title: 'Terms and Conditions',
-    description: 'Terms and conditions governing the use of JobCity.com.lk.',
+    description: 'Terms and conditions governing the use of JobCity.',
     path: '/terms',
   });
 }
@@ -15,7 +15,7 @@ export default function TermsPage() {
       <p className="mt-2 text-xs text-slate-500">Last updated: 06 December 2026</p>
       <div className="mt-6 space-y-4 text-sm leading-relaxed text-slate-700">
         <p>
-          By accessing JobCity.com.lk, you agree to use the website lawfully and responsibly.
+          By accessing JobCity, you agree to use the website lawfully and responsibly.
           Vacancy summaries are provided for informational purposes only; always verify final terms,
           deadlines, and eligibility directly on the employer&apos;s official announcement.
         </p>

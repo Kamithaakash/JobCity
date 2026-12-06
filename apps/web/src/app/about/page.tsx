@@ -4,7 +4,7 @@ export function generateMetadata() {
   return buildMetadata({
     title: 'About Us',
     description:
-      'Learn how JobCity.com.lk helps Sri Lankan job seekers discover verified government, private-sector, IT, and internship vacancies.',
+      'Learn how JobCity helps Sri Lankan job seekers discover verified government, private-sector, IT, and internship vacancies.',
     path: '/about',
   });
 }
@@ -12,10 +12,10 @@ export function generateMetadata() {
 export default function AboutPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 lg:px-8">
-      <h1 className="text-3xl font-bold text-slate-900">About JobCity.com.lk</h1>
+      <h1 className="text-3xl font-bold text-slate-900">About JobCity</h1>
       <div className="mt-6 space-y-4 text-sm leading-relaxed text-slate-700">
         <p>
-          <strong>JobCity.com.lk</strong> is a Sri Lankan job discovery platform built to help job
+          <strong>JobCity</strong> is a Sri Lankan job discovery platform built to help job
           seekers find genuine government, private-sector, IT, and internship vacancies in one clean,
           searchable place.
         </p>
@@ -26,7 +26,7 @@ export default function AboutPage() {
           links visitors directly to the employer&apos;s official application channel.
         </p>
         <p>
-          Job discovery on JobCity.com.lk is completely free for job seekers. We never charge
+          Job discovery on JobCity is completely free for job seekers. We never charge
           candidates to browse vacancies or apply for jobs.
         </p>
       </div>

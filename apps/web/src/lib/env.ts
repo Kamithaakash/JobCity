@@ -3,7 +3,7 @@ import { z } from 'zod';
 const envSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   NEXT_PUBLIC_SITE_URL: z.string().url().default('https://jobcity.com.lk'),
-  NEXT_PUBLIC_SITE_NAME: z.string().min(1).default('JobCity.com.lk'),
+  NEXT_PUBLIC_SITE_NAME: z.string().min(1).default('JobCity'),
   NEXT_PUBLIC_CONTACT_EMAIL: z.string().email().default('contact@jobcity.com.lk'),
   DATABASE_URL: z.string().min(1).optional(),
   CF_ACCESS_TEAM_DOMAIN: z.string().url().optional(),

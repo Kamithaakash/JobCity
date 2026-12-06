@@ -4,7 +4,7 @@ export function generateMetadata() {
   return buildMetadata({
     title: 'Career Advice & Job Search Guides for Sri Lanka',
     description:
-      'Practical Sri Lankan CV writing guides, interview preparation tips, government recruitment explainers, and IT career paths on JobCity.com.lk.',
+      'Practical Sri Lankan CV writing guides, interview preparation tips, government recruitment explainers, and IT career paths on JobCity.',
     path: '/career-advice',
   });
 }

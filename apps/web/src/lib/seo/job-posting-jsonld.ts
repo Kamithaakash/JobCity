@@ -98,7 +98,7 @@ export function buildJobPostingJsonLd(
     },
     identifier: {
       '@type': 'PropertyValue',
-      name: 'JobCity.com.lk',
+      name: 'JobCity',
       value: job.shortId,
     },
     url: `${base}/jobs/${job.slug}`,

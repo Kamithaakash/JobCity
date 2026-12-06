@@ -8,7 +8,7 @@ const EXPIRED_GONE_RETENTION_DAYS = 180;
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
 
 /**
- * Central indexability policy for JobCity.com.lk (Decision D11 & technical-seo skill).
+ * Central indexability policy for JobCity (Decision D11 & technical-seo skill).
  */
 export function evaluateJobIndexability(params: {
   status: 'PENDING' | 'PUBLISHED' | 'REJECTED' | 'EXPIRED';

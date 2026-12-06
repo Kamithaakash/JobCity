@@ -1,5 +1,5 @@
 /**
- * Unicode-safe slug builder for JobCity.com.lk (FR-PUB-06, technical-seo skill).
+ * Unicode-safe slug builder for JobCity (FR-PUB-06, technical-seo skill).
  * Always appends a stable shortId so job URLs never collide even with identical titles.
  */
 export function slugify(input: string, maxLength = 70): string {

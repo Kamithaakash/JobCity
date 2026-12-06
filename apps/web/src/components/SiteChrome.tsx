@@ -15,7 +15,7 @@ export function SiteHeader() {
     <header className="border-b border-slate-200 bg-white">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
         <Link href="/" className="text-lg font-bold tracking-tight text-brand-600">
-          JobCity.com.lk
+          JobCity
         </Link>
         <nav aria-label="Primary navigation" className="hidden items-center gap-6 md:flex">
           {NAV_LINKS.map((item) => (
@@ -44,7 +44,7 @@ export function SiteFooter() {
     <footer className="mt-16 border-t border-slate-200 bg-white">
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <p className="text-sm font-semibold text-slate-900">
-          JobCity.com.lk — Sri Lankan Job Discovery Platform
+          JobCity — Sri Lankan Job Discovery Platform
         </p>
         <nav aria-label="Footer navigation" className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-xs text-slate-600">
           <Link href="/about" className="hover:text-brand-600">About Us</Link>
@@ -57,7 +57,7 @@ export function SiteFooter() {
         </nav>
         <p className="mt-3 text-xs text-slate-400">
           Vacancies are collected from permitted public sources and reviewed before publication.
-          JobCity.com.lk never charges job seekers to browse or apply for vacancies.
+          JobCity never charges job seekers to browse or apply for vacancies.
         </p>
       </div>
     </footer>

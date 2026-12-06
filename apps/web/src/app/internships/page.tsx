@@ -7,7 +7,7 @@ export function generateMetadata() {
   return buildMetadata({
     title: 'Internships & Graduate Trainee Vacancies in Sri Lanka',
     description:
-      'Find university internships, industrial training, and graduate trainee opportunities in Sri Lanka on JobCity.com.lk.',
+      'Find university internships, industrial training, and graduate trainee opportunities in Sri Lanka on JobCity.',
     path: '/internships',
   });
 }

@@ -10,7 +10,7 @@ export function generateMetadata() {
   return buildMetadata({
     title: 'Employer Advertising & Featured Job Promotions',
     description:
-      'Reach Sri Lankan job seekers with clearly labelled Featured Vacancies and Sponsored Company Profiles on JobCity.com.lk.',
+      'Reach Sri Lankan job seekers with clearly labelled Featured Vacancies and Sponsored Company Profiles on JobCity.',
     path: '/employers/advertise',
   });
 }
@@ -75,7 +75,7 @@ export default async function EmployersAdvertisePage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       <h1 className="max-w-3xl text-3xl font-bold tracking-tight text-slate-900">
-        Reach Sri Lankan Job Seekers on JobCity.com.lk
+        Reach Sri Lankan Job Seekers on JobCity
       </h1>
       <p className="mt-3 max-w-2xl text-base text-slate-600">
         Promote genuine vacancies with transparent, clearly labelled Featured placements. Organic

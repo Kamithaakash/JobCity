@@ -1,13 +1,13 @@
 ---
-description: Core engineering rules, design patterns, memory optimization, and project guardrails for JobCity.com.lk.
+description: Core engineering rules, design patterns, memory optimization, and project guardrails for JobCity.
 ---
 
-# AGENTS.md — JobCity.com.lk Engineering Rules
+# AGENTS.md — JobCity Engineering Rules
 
 These rules apply to every file and session in this repository.
 
 ## 1. Project Identity & Sources of Truth
-- **Brand & Domain:** `JobCity.com.lk` (`jobcity.com.lk`). Never use `JobLanka` or `jobs.com.lk` in new code, UI, metadata, or docs.
+- **Brand & Domain:** `JobCity` (`jobcity.com.lk`). Never use `JobLanka` or `jobs.com.lk` in new code, UI, metadata, or docs.
 - **Sources of Truth:** Read `docs/MASTER_PLAN.md`, `docs/DECISIONS.md`, `docs/SRS_CHANGELOG.md`, and `JobLanka_SRS_v1.0.pdf` before making architectural or scope changes.
 - **Skills:** Before working in a domain (SEO, AdSense, JobPosting schema, Next.js SEO, Security, Automation, Testing, Architecture & Design Patterns, etc.), load the matching `.agent/skills/<name>/SKILL.md`.
 

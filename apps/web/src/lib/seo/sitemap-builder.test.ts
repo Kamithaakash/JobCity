@@ -7,7 +7,7 @@ import {
 } from './sitemap-builder';
 import { evaluateJobIndexability, evaluateListingIndexability } from './indexability';
 
-describe('FR-SEO-02 XML Sitemap Builder (JobCity.com.lk)', () => {
+describe('FR-SEO-02 XML Sitemap Builder (JobCity)', () => {
   it('generates a valid sitemap index referencing jobcity.com.lk', () => {
     const xml = buildSitemapIndexXml('https://jobcity.com.lk/', [
       { path: '/sitemaps/static.xml' },

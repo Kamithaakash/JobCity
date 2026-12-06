@@ -7,7 +7,7 @@ export function generateMetadata() {
   return buildMetadata({
     title: 'Private Sector Job Vacancies in Sri Lanka',
     description:
-      'Find the latest private-sector corporate and SME job opportunities across Sri Lanka on JobCity.com.lk.',
+      'Find the latest private-sector corporate and SME job opportunities across Sri Lanka on JobCity.',
     path: '/private-jobs',
   });
 }

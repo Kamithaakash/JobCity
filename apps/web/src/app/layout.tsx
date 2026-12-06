@@ -16,11 +16,11 @@ export function generateMetadata(): Metadata {
   return {
     metadataBase: new URL(env.NEXT_PUBLIC_SITE_URL),
     title: {
-      default: 'Latest Job Vacancies in Sri Lanka | JobCity.com.lk',
-      template: '%s | JobCity.com.lk',
+      default: 'Latest Job Vacancies in Sri Lanka | JobCity',
+      template: '%s | JobCity',
     },
     description:
-      'Discover the latest government, private-sector, IT, and internship job opportunities across Sri Lanka. Search genuine job vacancies on JobCity.com.lk.',
+      'Discover the latest government, private-sector, IT, and internship job opportunities across Sri Lanka. Search genuine job vacancies on JobCity.',
     openGraph: {
       siteName: env.NEXT_PUBLIC_SITE_NAME,
       locale: 'en_LK',

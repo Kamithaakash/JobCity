@@ -12,9 +12,9 @@ export const revalidate = 120;
 
 export function generateMetadata() {
   return buildMetadata({
-    title: 'Latest Job Vacancies in Sri Lanka | JobCity.com.lk',
+    title: 'Latest Job Vacancies in Sri Lanka | JobCity',
     description:
-      'Discover the latest government, private-sector, IT, and internship job opportunities in Sri Lanka. Search genuine job vacancies on JobCity.com.lk.',
+      'Discover the latest government, private-sector, IT, and internship job opportunities in Sri Lanka. Search genuine job vacancies on JobCity.',
     path: '/',
   });
 }
@@ -46,13 +46,13 @@ export default async function HomePage() {
     {
       '@context': 'https://schema.org',
       '@type': 'Organization',
-      name: 'JobCity.com.lk',
+      name: 'JobCity',
       url: env.NEXT_PUBLIC_SITE_URL,
     },
     {
       '@context': 'https://schema.org',
       '@type': 'WebSite',
-      name: 'JobCity.com.lk',
+      name: 'JobCity',
       url: env.NEXT_PUBLIC_SITE_URL,
       potentialAction: {
         '@type': 'SearchAction',

@@ -61,7 +61,7 @@ export function ConsentBanner() {
       className="fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-3xl rounded-xl border border-slate-200 bg-white p-4 shadow-lg sm:flex sm:items-center sm:justify-between sm:gap-4"
     >
       <p className="text-xs leading-5 text-slate-600">
-        JobCity.com.lk uses essential cookies for site functionality and optional cookies for
+        JobCity uses essential cookies for site functionality and optional cookies for
         privacy-conscious analytics and advertising. Read our{' '}
         <a href="/privacy-policy" className="font-medium text-brand-600 underline">
           Privacy Policy

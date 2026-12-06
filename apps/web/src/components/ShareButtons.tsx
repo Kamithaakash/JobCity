@@ -26,7 +26,7 @@ export function ShareButtons({
     companyName ? `${title} – ${companyName}` : title,
     [location, deadline ? `Apply by ${deadline}` : null].filter(Boolean).join(' | '),
     `Details & apply: ${canonicalUrl}?utm_source=whatsapp&utm_medium=social_share&utm_campaign=job_share`,
-    'via JobCity.com.lk',
+    'via JobCity',
   ].filter(Boolean);
 
   const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(lines.join('\n'))}`;

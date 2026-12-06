@@ -1,10 +1,10 @@
-# Decision Log — JobCity.com.lk
+# Decision Log — JobCity
 
 Format: ID · date · decision · context · source. Open items are listed in [MASTER_PLAN.md §9](MASTER_PLAN.md).
 
 | ID | Date | Decision | Context | Source |
 |---|---|---|---|---|
-| D1 | 2026-12-06 | Brand **JobCity.com.lk**, domain **`jobcity.com.lk`** (updated from `jobhub.com.lk` / `jobs.com.lk` / `JobLanka`) | Final brand & domain confirmed by owner | Owner |
+| D1 | 2026-12-06 | Brand **JobCity**, domain **`jobcity.com.lk`** (updated from `jobhub.com.lk` / `jobs.com.lk` / `JobLanka`) | Final brand & domain confirmed by owner | Owner |
 | D3 | 2026-12-06 | Keep `JobLanka_SRS_v1.0.pdf` as baseline; record changes in `SRS_CHANGELOG.md` | Avoid rewriting the approved baseline | Owner |
 | D4 | 2026-12-06 | Staged business model: Stage 1 free job aggregation funded by AdSense; Stage 2 company ads/paid job posts, then company & job-seeker registration, CV upload, paid company talent search; all admin-managed | Changes SRS §2.4 out-of-scope items | Owner |
 | D5 | 2026-12-06 | No foreign-jobs category at launch; later only official/SLBFE-licensed sources | Fraud risk | Owner |
@@ -17,7 +17,7 @@ Format: ID · date · decision · context · source. Open items are listed in [M
 | D11 | 2026-12-06 | Expired jobs: show "Closed" banner, remove JobPosting JSON-LD immediately, `noindex` after 30 days, `410` after 180 days | Default approved by owner | Owner |
 | D12 | 2026-12-06 | Jobs without deadline: flag for admin stale-review after 30 days (never auto-infer deadline) | Default approved by owner | Owner |
 | D13 | 2026-12-06 | Data retention: 90 days raw scraped text, 180 days operational logs | Default approved by owner | Owner |
-| D14 | 2026-12-06 | Display name `JobCity.com.lk`; placeholder contact `contact@jobcity.com.lk` and legal owner placeholder until pre-launch | Default approved by owner | Owner |
+| D14 | 2026-12-06 | Visible website/brand name: **JobCity** (domain `jobcity.com.lk` used only for URLs/emails, never shown as the site name inside pages); placeholder contact `contact@jobcity.com.lk` | Confirmed by owner | Owner |
 | D15 | 2026-12-06 | Consent for EEA/UK/CH: Google Privacy & Messaging (certified CMP) + Consent Mode v2 | Default approved by owner | Owner |
 | D16 | 2026-12-06 | Google Indexing API: optional, enable only after launch and owner approval (JobPosting URLs only) | Default approved by owner | Owner |
 | D17 | 2026-12-06 | Ad-free/premium seeker page: skipped (not justified for free job-seeker audience) | Default approved by owner | Owner |
