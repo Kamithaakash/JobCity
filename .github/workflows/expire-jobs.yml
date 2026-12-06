@@ -1,0 +1,46 @@
+name: Daily Job Expiry Sweep
+
+on:
+  schedule:
+    # 18:35 UTC = 00:05 Asia/Colombo (next day)
+    - cron: "35 18 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: jobcity-expire-jobs
+  cancel-in-progress: false
+
+jobs:
+  expire:
+    runs-on: ubuntu-latest
+    if: vars.CRON_ENABLED == 'true'
+    timeout-minutes: 5
+    steps:
+      - name: Call signed expiry endpoint
+        env:
+          JOBCITY_EXPIRE_URL: ${{ secrets.JOBCITY_EXPIRE_URL }}
+          CRON_HMAC_SECRET: ${{ secrets.CRON_HMAC_SECRET }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, hmac, os, time, urllib.request
+          url = os.environ["JOBCITY_EXPIRE_URL"]
+          secret = os.environ["CRON_HMAC_SECRET"].encode("utf-8")
+          ts = str(int(time.time()))
+          body = "{}"
+          sig = hmac.new(secret, f"{ts}.{body}".encode("utf-8"), hashlib.sha256).hexdigest()
+          req = urllib.request.Request(
+              url,
+              data=body.encode("utf-8"),
+              headers={
+                  "Content-Type": "application/json",
+                  "X-Timestamp": ts,
+                  "X-Signature": f"sha256={sig}",
+              },
+              method="POST",
+          )
+          with urllib.request.urlopen(req, timeout=20) as resp:
+              print("Expiry sweep response:", resp.status, resp.read().decode("utf-8"))
+          PY

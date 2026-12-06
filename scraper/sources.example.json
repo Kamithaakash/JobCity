@@ -1,0 +1,10 @@
+[
+  {
+    "name": "Example Permitted Sri Lankan Careers RSS",
+    "source_type": "RSS",
+    "website_url": "https://example.lk",
+    "feed_url": "https://example.lk/careers/rss.xml",
+    "is_active": false,
+    "policy_notes": "Review robots.txt and site terms before setting is_active=true (SRS FR-SRC-01 & §9.4)."
+  }
+]

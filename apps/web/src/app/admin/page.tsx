@@ -1,11 +1,14 @@
 import { headers } from 'next/headers';
-import { eq, sql } from 'drizzle-orm';
+import Link from 'next/link';
+import { sql } from 'drizzle-orm';
 import { getDb } from '@/db/client';
 import { jobs, adPlacements } from '@/db/schema';
 import { getEnv } from '@/lib/env';
 import { requireAdmin } from '@/lib/security/cf-access';
 import { AdminRepository } from '@/repositories/admin-repository';
 import { DrizzleJobRepository } from '@/repositories/job-repository';
+import { AdminJobActions } from '@/components/admin/AdminJobActions';
+import { CreateJobForm } from '@/components/admin/CreateJobForm';
 
 export const dynamic = 'force-dynamic';
 
@@ -44,8 +47,9 @@ export default async function AdminPage() {
   const env = getEnv();
   const jobRepo = new DrizzleJobRepository(db);
 
-  const [pendingJobs, statusCounts, slots] = await Promise.all([
+  const [pendingJobs, publishedJobs, statusCounts, slots] = await Promise.all([
     jobRepo.listByStatus('PENDING', 1, 20),
+    jobRepo.listByStatus('PUBLISHED', 1, 15),
     db
       .select({ status: jobs.status, count: sql<number>`count(*)::int` })
       .from(jobs)
@@ -97,16 +101,60 @@ export default async function AdminPage() {
                   <p className="text-sm font-semibold text-slate-900">{j.title}</p>
                   <p className="text-xs text-slate-500">
                     {j.sourceName} · District: {j.district ?? 'Not provided'} · Deadline:{' '}
-                    {j.deadline ?? 'Not provided'}
+                    {j.deadline ?? 'Not provided'} ·{' '}
+                    <a
+                      href={j.sourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-brand-600 underline"
+                    >
+                      Source ↗
+                    </a>
                   </p>
                 </div>
-                <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-featured-text">
-                  PENDING
-                </span>
+                <AdminJobActions jobId={j.id} mode="pending" />
               </li>
             ))}
           </ul>
         )}
+      </section>
+
+      {/* Active Published Jobs */}
+      <section className="mt-8 rounded-xl border border-slate-200 bg-white p-6">
+        <h2 className="text-lg font-semibold text-slate-900">Recently Published Vacancies</h2>
+        {publishedJobs.length === 0 ? (
+          <p className="mt-3 text-sm text-slate-500">No published vacancies yet.</p>
+        ) : (
+          <ul className="mt-4 divide-y divide-slate-100">
+            {publishedJobs.map((j) => (
+              <li key={j.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
+                <div>
+                  <Link
+                    href={`/jobs/${j.slug}`}
+                    className="text-sm font-semibold text-slate-900 hover:text-brand-600"
+                  >
+                    {j.title}
+                  </Link>
+                  <p className="text-xs text-slate-500">
+                    {j.sourceName} · District: {j.district ?? 'Not provided'} · Deadline:{' '}
+                    {j.deadline ?? 'Not provided'}
+                  </p>
+                </div>
+                <AdminJobActions jobId={j.id} mode="published" />
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      {/* Manual Vacancy Creation (SRS FR-ADM-03) */}
+      <section className="mt-8 rounded-xl border border-slate-200 bg-white p-6">
+        <h2 className="text-lg font-semibold text-slate-900">Add Vacancy Manually</h2>
+        <p className="mt-1 text-xs text-slate-500">
+          Add a verified Sri Lankan vacancy directly. Leave unknown fields blank — never fabricate
+          missing details.
+        </p>
+        <CreateJobForm />
       </section>
 
       {/* SEO & AdSense Status */}

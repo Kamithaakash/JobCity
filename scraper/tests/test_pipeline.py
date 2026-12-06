@@ -9,7 +9,9 @@ from jobcity_scraper.collectors.base import CollectorRegistry
 from jobcity_scraper.collectors.rss_collector import RssCollector
 from jobcity_scraper.extractors.gemini_extractor import GeminiExtractor
 from jobcity_scraper.clients.ingestion_client import IngestionClient, sign_payload
+from jobcity_scraper.extractors.gemini_http_client import GeminiHttpClient
 from jobcity_scraper.models import IngestCandidatePayload, RawVacancy, compute_content_hash
+from jobcity_scraper.runner import build_default_registry, run_source
 
 SAMPLE_RSS = """<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
@@ -127,3 +129,66 @@ def test_ingestion_client_signs_hmac_and_opens_circuit_breaker_on_outage():
     with pytest.raises(RuntimeError):
         fail_client.submit(payload)
     assert fail_client.breaker.is_open is True
+
+
+def test_gemini_http_client_and_runner_end_to_end_with_mocks():
+    gemini_reply = {
+        "candidates": [
+            {
+                "content": {
+                    "parts": [
+                        {
+                            "text": json.dumps(
+                                {
+                                    "title": "Software Engineer",
+                                    "company_name": "LankaTech",
+                                    "location": "Colombo",
+                                    "district": "Colombo",
+                                    "job_type": "FULL_TIME",
+                                    "description": "Hiring a Software Engineer in Colombo.",
+                                }
+                            )
+                        }
+                    ]
+                }
+            }
+        ]
+    }
+
+    def gemini_handler(request: httpx.Request) -> httpx.Response:
+        assert request.headers["x-goog-api-key"] == "fake-key"
+        assert "fake-key" not in str(request.url)
+        return httpx.Response(200, json=gemini_reply)
+
+    gemini_client = GeminiHttpClient(
+        "fake-key",
+        http_client=httpx.Client(transport=httpx.MockTransport(gemini_handler)),
+    )
+    extractor = GeminiExtractor(gemini_client)
+    ingestion = IngestionClient(
+        "https://jobcity.com.lk/api/v1/internal/ingest",
+        "s" * 64,
+        sleep_fn=lambda _: None,
+        http_client=httpx.Client(
+            transport=httpx.MockTransport(
+                lambda _: httpx.Response(201, json={"data": {"action": "created", "jobId": "j1"}})
+            )
+        ),
+    )
+
+    metrics = run_source(
+        source={
+            "name": "Example Careers",
+            "source_type": "RSS",
+            "feed_url": "https://example.lk/rss",
+            "is_active": True,
+        },
+        registry=build_default_registry(),
+        extractor=extractor,
+        ingestion=ingestion,
+        fetch_fn=lambda _: SAMPLE_RSS,
+        delay_seconds=0,
+    )
+    assert metrics.found == 1
+    assert metrics.created == 1
+    assert metrics.failed == 0

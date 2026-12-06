@@ -31,4 +31,5 @@ jobs:
           JOBCITY_INGEST_URL: ${{ secrets.JOBCITY_INGEST_URL }}
           INGESTION_HMAC_SECRET: ${{ secrets.INGESTION_HMAC_SECRET }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python -c "print('Scraper runner ready — configure approved sources before enabling SCRAPER_ENABLED')"
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash' }}
+        run: python -m jobcity_scraper.runner
