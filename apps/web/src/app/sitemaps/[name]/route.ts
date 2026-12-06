@@ -4,6 +4,8 @@ import { getTodayColomboYmd } from '@/lib/seo/job-posting-jsonld';
 import { buildUrlSetXml, type SitemapUrlEntry } from '@/lib/seo/sitemap-builder';
 import { DrizzleSeoRepository } from '@/repositories/seo-repository';
 
+export const dynamic = 'force-dynamic';
+
 const STATIC_PUBLIC_PATHS = [
   '/',
   '/jobs',

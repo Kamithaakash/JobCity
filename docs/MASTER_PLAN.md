@@ -294,7 +294,7 @@ Answers will be recorded in `docs/DECISIONS.md`. Items marked ★ block the next
 - [x] Python scraper pipeline (Strategy + Factory collectors, Gemini extractor, signed client + Circuit Breaker) + GitHub Actions CI/schedule
 - [x] TypeScript `tsc --noEmit` (0 errors) & Python `pytest` (4/4 passed)
 - [x] Run Drizzle migrations against Neon & seed Sri Lankan districts/categories/ad toggles (14 tables live in `ap-southeast-1`)
-- [ ] Build frontend UI pages (after Figma approval)
+- [x] Build frontend UI pages (Homepage, `/jobs`, `/jobs/[slug]` with JobPosting JSON-LD, category hubs, legal pages, `/employers/advertise`, `/career-advice`, and Cloudflare-Access-protected `/admin`)
 
 ### Phases 3–10
 - [ ] Tracked in detail once Phase 0 starts (each phase gets its own checklist section here).

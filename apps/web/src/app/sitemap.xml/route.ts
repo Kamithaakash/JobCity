@@ -8,6 +8,8 @@ import {
 } from '@/lib/seo/sitemap-builder';
 import { DrizzleSeoRepository } from '@/repositories/seo-repository';
 
+export const dynamic = 'force-dynamic';
+
 /**
  * XML Sitemap Index at /sitemap.xml (SRS FR-SEO-02).
  * Automatically shards published job sitemaps at <= 10,000 URLs per file.
